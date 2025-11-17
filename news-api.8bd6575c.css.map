@@ -1,0 +1,1 @@
+{"mappings":"ACAA","sources":["news-api.8bd6575c.css","src/styles.css"],"sourcesContent":["h1 {\n  color: #ff69b4;\n  font-family: cursive;\n}\n/*# sourceMappingURL=news-api.8bd6575c.css.map */\n","h1 {\r\n  color: hotpink;\r\n  font-family: cursive;\r\n}"],"names":[],"version":3,"file":"news-api.8bd6575c.css.map"}

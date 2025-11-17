@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+}
+
+h1 {
+  color: #ff69b4;
+  font-family: cursive;
+}
+
+.main {
+  outline: 1px solid red;
+  width: 1000px;
+  margin: 0 auto;
+}
+
+.form {
+  width: 400px;
+  margin: 0 auto;
+  display: block;
+}
+
+.form-input {
+  border-color: #87ceeb;
+  border-radius: 12px;
+  width: 200px;
+  height: 50px;
+}
+
+.form-button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  width: 100px;
+  height: 50px;
+}
+
+.form-next {
+  color: #fff;
+  cursor: pointer;
+  background-color: #00f;
+  border: none;
+  width: 200px;
+  height: 50px;
+  margin: 0 auto;
+  display: block;
+}
+
+.js-list {
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 50px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+img {
+  width: 100%;
+}
+
+li {
+  outline: 1px solid gray;
+  flex-basis: calc(33.3333% - 20px);
+}
+/*# sourceMappingURL=news-api.4d663569.css.map */
