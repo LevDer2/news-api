@@ -2,11 +2,6 @@
   box-sizing: border-box;
 }
 
-h1 {
-  color: hotpink;
-  font-family: cursive;
-}
-
 .main {
   width: 1000px;
   margin: 0 auto;
