@@ -207,11 +207,11 @@
       });
     }
   }
-})({"cC2UB":[function(require,module,exports,__globalThis) {
+})({"7wZbQ":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 59785;
+var HMR_SERVER_PORT = 1234;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -714,35 +714,56 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 }
 
 },{}],"2R06K":[function(require,module,exports,__globalThis) {
-// ! Elemants!
+// ! Elements
 const form = document.querySelector(".form");
 const list = document.querySelector(".js-list");
 const nextBtn = document.querySelector(".form-next");
 let page = 1;
-form.addEventListener("submit", (event)=>{
-    event.preventDefault();
-    const searchValue = event.currentTarget.name.value;
-    function getApi(page) {
-        return fetch(`https://newsapi.org/v2/everything?q=${searchValue}&from=2025-10-17&sortBy=publishedAt&apiKey=612d607db4f84b48955738deb759c762&pageSize=9&page=${page}`).then((res)=>res.json());
-    }
-    getApi().then((res)=>render(res.articles));
-});
+let currentQuery = "";
+function getApi(query, page = 1) {
+    const url = `https://newsapi.org/v2/everything?q=${query}&from=2025-10-28&sortBy=publishedAt&apiKey=612d607db4f84b48955738deb759c762&pageSize=9&page=${page}`;
+    return fetch(url).then((res)=>{
+        if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+        return res.json();
+    });
+}
 function render(array) {
     const item = array.map(({ author, title, url, urlToImage })=>{
         return `
 <li>
-    <img src="${urlToImage}" alt="${title}">
-    <h2>${title}</h2>
-    <h3>${author}</h3>
-    <a href="${url}">${url}</a>
+  <img src="${urlToImage || ""}" alt="${title || "news image"}">
+  <h2>${title || "No title"}</h2>
+  <h3>${author || "Unknown author"}</h3>
+  <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>
 </li>`;
     }).join("");
     list.insertAdjacentHTML("beforeend", item);
 }
+form.addEventListener("submit", (event)=>{
+    event.preventDefault();
+    const searchValue = event.currentTarget.elements.name.value.trim();
+    if (!searchValue) return;
+    currentQuery = searchValue;
+    page = 1;
+    list.innerHTML = "";
+    getApi(currentQuery, page).then((res)=>{
+        render(res.articles || []);
+    }).catch((err)=>{
+        console.error(err);
+    });
+});
+// Кнопка "Next" — загружаем следующую страницу
 nextBtn.addEventListener("click", ()=>{
+    if (!currentQuery) return;
     page += 1;
+    getApi(currentQuery, page).then((res)=>{
+        render(res.articles || []);
+    }).catch((err)=>{
+        console.error(err);
+        page -= 1;
+    });
 });
 
-},{}]},["cC2UB","2R06K"], "2R06K", "parcelRequire398f", {})
+},{}]},["7wZbQ","2R06K"], "2R06K", "parcelRequire398f", {})
 
 //# sourceMappingURL=news-api.0f77c784.js.map
